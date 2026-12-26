@@ -1,13 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MiniSupermarket.API.Models;
 
 namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")] // Định tuyến cơ sở: /api/customers
     [ApiController]
+    [Authorize] // Bắt buộc phải có JWT Token mới gọi được các API bên dưới
     public class CustomersController : ControllerBase
     {
-
         // Dữ liệu mẫu lưu tạm trên RAM (In-Memory) phục vụ kiểm thử
         private static readonly List<Customer> _customers = new() {
             new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn A", PhoneNumber = "0901122334", Address = "Quận 1, TP. HCM", RewardPoints = 150, MembershipRank = "Vàng" },
@@ -96,6 +97,7 @@ namespace MiniSupermarket.API.Controllers
 
         // 6. DELETE: Xóa khách hàng theo ID (DELETE /api/customers/{id})
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")] // Chỉ tài khoản Admin mới được xóa
         public IActionResult Delete(int id)
         {
             var customer = _customers.FirstOrDefault(c => c.CustomerId == id);
