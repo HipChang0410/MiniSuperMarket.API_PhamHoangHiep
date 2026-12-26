@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Windows.Forms;
 
@@ -5,18 +6,30 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormCategoryManagement : Form
     {
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7066/api/")
-        };
-
         public FormCategoryManagement()
         {
             InitializeComponent();
         }
 
+        private HttpClient GetAuthenticatedClient()
+        {
+            var client = new HttpClient
+            {
+                BaseAddress = new Uri("https://localhost:7066/api/")
+            };
+
+            if (!string.IsNullOrEmpty(SessionManager.JwtToken))
+            {
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+            }
+            return client;
+        }
+
         private async void FormCategoryManagement_Load(object sender, EventArgs e)
         {
+            // Phân quyền giao diện: Chỉ Admin mới thấy nút Xóa
+            btnDelete.Visible = (SessionManager.CurrentRole == "Admin");
+
             await LoadDataAsync();
         }
 
@@ -24,7 +37,8 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                var categories = await _client.GetFromJsonAsync<List<CategoryDto>>("categories");
+                using var client = GetAuthenticatedClient();
+                var categories = await client.GetFromJsonAsync<List<CategoryDto>>("categories");
                 dgvCategories.DataSource = categories;
             }
             catch (Exception ex)
@@ -57,7 +71,8 @@ namespace MiniSupermarket.WinForms
                 Description = txtDescription.Text
             };
 
-            var response = await _client.PostAsJsonAsync("categories", newCat);
+            using var client = GetAuthenticatedClient();
+            var response = await client.PostAsJsonAsync("categories", newCat);
             if (response.IsSuccessStatusCode)
             {
                 MessageBox.Show("Thêm mới thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -85,7 +100,8 @@ namespace MiniSupermarket.WinForms
                 Description = txtDescription.Text
             };
 
-            var response = await _client.PutAsJsonAsync($"categories/{id}", updateCat);
+            using var client = GetAuthenticatedClient();
+            var response = await client.PutAsJsonAsync($"categories/{id}", updateCat);
             if (response.IsSuccessStatusCode)
             {
                 MessageBox.Show("Cập nhật thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -109,7 +125,8 @@ namespace MiniSupermarket.WinForms
             var confirm = MessageBox.Show($"Bạn có chắc muốn xóa nhóm hàng ID = {id}?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm == DialogResult.Yes)
             {
-                var response = await _client.DeleteAsync($"categories/{id}");
+                using var client = GetAuthenticatedClient();
+                var response = await client.DeleteAsync($"categories/{id}");
                 if (response.IsSuccessStatusCode)
                 {
                     MessageBox.Show("Xóa thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -118,7 +135,7 @@ namespace MiniSupermarket.WinForms
                 }
                 else
                 {
-                    MessageBox.Show("Xóa thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Xóa thất bại hoặc bạn không có quyền Admin!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
         }
@@ -133,7 +150,8 @@ namespace MiniSupermarket.WinForms
             }
             try
             {
-                var result = await _client.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={keyword}");
+                using var client = GetAuthenticatedClient();
+                var result = await client.GetFromJsonAsync<List<CategoryDto>>($"categories/search?keyword={Uri.EscapeDataString(keyword)}");
                 dgvCategories.DataSource = result;
             }
             catch (Exception)
