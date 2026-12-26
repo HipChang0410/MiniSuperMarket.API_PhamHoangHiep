@@ -57,3 +57,27 @@ Bài tập thực hành môn học gồm Backend REST API (`MiniSupermarket.API`
 * **Client (`MiniSupermarket.WinForms`):**
   * Tối ưu `Program.cs` và `FormLogin.cs` để sau khi đăng nhập sẽ mở Menu chọn chức năng rõ ràng giữa **Quản lý Nhóm hàng (Categories)** và **Quản lý Khách hàng (Customers)**.
   * Đồng bộ dữ liệu CRUD bền vững với SQL Server qua REST API.
+---
+
+## Buổi 4: Kiến trúc Shell & Điều hướng Phân quyền (Pure Food - Tiệm Thực phẩm Hữu cơ)
+
+### Nội dung đã hoàn thiện
+* **Bộ nhận diện đề tài:** Tùy biến giao diện sang **PURE FOOD - Organic Store** với bảng màu xanh lá hữu cơ dịu mắt (`#1B4332`, `#40916C`, `#F5F9F6`).
+* **Kiến trúc Single-Form Workspace (`FormMainShell`):**
+  * Thiết lập bố cục 3 phân vùng chuẩn Docking (`panelSidebar` - Left, `panelTopHeader` - Top, `panelMainContent` - Fill).
+  * Cài đặt hàm `OpenChildForm()` nhúng động Form con (`TopLevel = false`, `FormBorderStyle = None`, `Dock = Fill`), quản lý vòng đời bộ nhớ (`_activeForm?.Close()`), đồng bộ tiêu đề Breadcrumb và Highlight nút menu đang chọn.
+* **Các Form con nghiệp vụ:**
+  * `FormPOS`: Quét mã vạch Barcode (`Enter`), tự tính tiền thừa, phím tắt `F2`, `F3`, `F9`, `Esc`.
+  * `FormProductManagement`: Quản lý sản phẩm & tồn kho, đổ danh mục từ API vào `ComboBox`.
+  * `FormCategoryManagement` & `FormCustomerManagement`: Kế thừa từ Buổi 3.
+  * `FormUserManagement`: Quản trị tài khoản nhân viên dành riêng cho `Admin`.
+  * `FormQuickReport` (Bài tập mở rộng): Thẻ KPI báo cáo doanh thu ca (`lblTotalOrders`, `lblTotalRevenue`, `lblBestSeller`) được bảo vệ phân quyền 2 lớp.
+* **Phân quyền RBAC 3 vai trò:**
+
+| Vai trò | Quyền truy cập phân hệ |
+| :--- | :--- |
+| **Admin** | Toàn quyền (`POS`, `Danh mục`, `Sản phẩm`, `Khách hàng`, `Báo cáo`, `Quản trị User`) |
+| **Cashier** | `POS`, `Khách hàng` |
+| **Warehouse** | `Danh mục`, `Sản phẩm` |
+
+* **Dữ liệu mẫu Pure Food:** Seed dữ liệu thực phẩm hữu cơ (Rau củ quả, Trái cây, Ngũ cốc, Thịt cá & Trứng sạch, Sữa hạt) kèm mã vạch `PF001`–`PF005` để kiểm thử trên `FormPOS`.
