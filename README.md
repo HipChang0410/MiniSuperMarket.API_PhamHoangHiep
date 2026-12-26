@@ -41,3 +41,19 @@ Bài tập thực hành môn học gồm Backend REST API (`MiniSupermarket.API`
 2. Chuột phải vào **Solution** -> **Configure Startup Projects...** -> chọn **Multiple startup projects**.
 3. Chỉnh cả `MiniSupermarket.API` và `MiniSupermarket.WinForms` thành **Start**.
 4. Nhấn **F5** để khởi chạy và đăng nhập bằng tài khoản test ở trên.
+---
+
+## Buổi 3: Tích hợp SQL Server & Entity Framework Core (Code-First)
+
+### Nội dung đã hoàn thiện
+* **Database & EF Core:**
+  * Cài đặt các gói NuGet EF Core phiên bản .NET 8 (`SqlServer`, `Tools`, `Design`).
+  * Cập nhật các Model (`Category`, `Customer`, bổ sung `Product`) kèm Data Annotations, ánh xạ `[Table]` và khóa ngoại.
+  * Tạo `SupermarketDbContext` kèm dữ liệu mẫu (`HasData`) cho `Categories` (5 dòng) và `Customers` (3 dòng).
+  * Chạy Migration (`InitialCreateDatabase`) và `Update-Database` tạo cơ sở dữ liệu `PhamHoangHiepMiniSupermarketDb` trên SQL Server.
+* **Backend (`MiniSupermarket.API`):**
+  * Chuyển đổi `CategoriesController` và `CustomersController` sang truy vấn EF Core bất đồng bộ (`async/await`).
+  * Duy trì xác thực JWT (`[Authorize]`) và phân quyền `[Authorize(Roles = "Admin")]` cho thao tác `DELETE`.
+* **Client (`MiniSupermarket.WinForms`):**
+  * Tối ưu `Program.cs` và `FormLogin.cs` để sau khi đăng nhập sẽ mở Menu chọn chức năng rõ ràng giữa **Quản lý Nhóm hàng (Categories)** và **Quản lý Khách hàng (Customers)**.
+  * Đồng bộ dữ liệu CRUD bền vững với SQL Server qua REST API.
