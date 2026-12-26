@@ -46,32 +46,32 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CategoryId = 1,
-                            CategoryName = "Bánh kẹo & Đồ ăn vặt",
-                            Description = "Snack, bánh quy, kẹo dẻo"
+                            CategoryName = "Rau củ quả hữu cơ",
+                            Description = "Rau ăn lá, củ quả tươi canh tác VietGAP / Organic"
                         },
                         new
                         {
                             CategoryId = 2,
-                            CategoryName = "Nước giải khát & Trà",
-                            Description = "Nước ngọt, nước khoáng, trà"
+                            CategoryName = "Trái cây theo mùa",
+                            Description = "Trái cây sạch thu hoạch trong ngày"
                         },
                         new
                         {
                             CategoryId = 3,
-                            CategoryName = "Sữa & Sản phẩm từ sữa",
-                            Description = "Sữa tươi, sữa chua, phô mai"
+                            CategoryName = "Ngũ cốc & Hạt dinh dưỡng",
+                            Description = "Yến mạch, hạt chia, hạnh nhân nguyên cám"
                         },
                         new
                         {
                             CategoryId = 4,
-                            CategoryName = "Mì gói & Thực phẩm ăn liền",
-                            Description = "Mì ăn liền, phở khô, cháo gói"
+                            CategoryName = "Thịt, cá & Trứng sạch",
+                            Description = "Thực phẩm tươi sống truy xuất nguồn gốc"
                         },
                         new
                         {
                             CategoryId = 5,
-                            CategoryName = "Gia vị & Dầu ăn",
-                            Description = "Nước mắm, hạt nêm, dầu thực vật"
+                            CategoryName = "Sữa hạt & Đồ uống thiên nhiên",
+                            Description = "Sữa hạnh nhân, óc chó, trà thảo mộc không đường"
                         });
                 });
 
@@ -113,29 +113,29 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
-                            Address = "Quận 1, TP. HCM",
-                            CustomerName = "Nguyễn Văn A",
+                            Address = "Quận 9, TP.HCM",
+                            CustomerName = "Nguyễn Minh Anh",
                             MembershipRank = "Vàng",
-                            PhoneNumber = "0901122334",
+                            PhoneNumber = "0901234567",
                             RewardPoints = 150
                         },
                         new
                         {
                             CustomerId = 2,
-                            Address = "Quận 3, TP. HCM",
-                            CustomerName = "Trần Thị B",
+                            Address = "Thủ Đức, TP.HCM",
+                            CustomerName = "Trần Hoàng Nam",
                             MembershipRank = "Bạc",
-                            PhoneNumber = "0918877665",
-                            RewardPoints = 50
+                            PhoneNumber = "0912345678",
+                            RewardPoints = 60
                         },
                         new
                         {
                             CustomerId = 3,
-                            Address = "Quận Gò Vấp, TP. HCM",
-                            CustomerName = "Lê Văn C",
-                            MembershipRank = "Chuẩn",
-                            PhoneNumber = "0983344556",
-                            RewardPoints = 10
+                            Address = "Quận 1, TP.HCM",
+                            CustomerName = "Lê Thị Bảo Ngọc",
+                            MembershipRank = "Đồng",
+                            PhoneNumber = "0987654321",
+                            RewardPoints = 20
                         });
                 });
 
@@ -171,6 +171,53 @@ namespace MiniSupermarket.API.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            Barcode = "PF001",
+                            CategoryId = 1,
+                            Price = 35000m,
+                            ProductName = "Cải bó xôi hữu cơ Đà Lạt (300g)",
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            Barcode = "PF002",
+                            CategoryId = 2,
+                            Price = 75000m,
+                            ProductName = "Bơ sáp 034 Đắk Lắk (1kg)",
+                            StockQuantity = 25
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            Barcode = "PF003",
+                            CategoryId = 3,
+                            Price = 95000m,
+                            ProductName = "Yến mạch hữu cơ nguyên cám Úc (500g)",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 4,
+                            Barcode = "PF004",
+                            CategoryId = 4,
+                            Price = 48000m,
+                            ProductName = "Trứng gà ta thả vườn (Hộp 10 quả)",
+                            StockQuantity = 50
+                        },
+                        new
+                        {
+                            ProductId = 5,
+                            Barcode = "PF005",
+                            CategoryId = 5,
+                            Price = 65000m,
+                            ProductName = "Sữa hạt hạnh nhân không đường (1L)",
+                            StockQuantity = 20
+                        });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.Product", b =>
